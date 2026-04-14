@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuad Ahmed — Videography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0b;
+    --bg2: #111114;
+    --bg3: #18181c;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --white: #f0ece4;
+    --muted: #6b6868;
+    --card-bg: #141416;
+    --border: rgba(201,168,76,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 20px;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a1508 0%, var(--bg) 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 16px;
+    letter-spacing: 0.12em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 40px auto 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,11,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 18px 22px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-tab:hover { color: var(--gold2); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    display: none;
+    padding: 70px 20px 100px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 50px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 60px);
+    font-weight: 300;
+    color: var(--white);
+    font-style: italic;
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== GRID ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: var(--bg3);
+    overflow: hidden;
+  }
+
+  .thumb-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .card:hover .thumb-wrap img { transform: scale(1.04); }
+
+  .play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .card:hover .play-icon { opacity: 1; }
+
+  .play-icon svg {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+  }
+
+  .platform-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .badge-yt   { background: rgba(255,0,0,0.85); color:#fff; }
+  .badge-fb   { background: rgba(24,119,242,0.85); color:#fff; }
+  .badge-drive { background: rgba(52,168,83,0.85); color:#fff; }
+
+  .card-body {
+    padding: 14px 16px 16px;
+    flex: 1;
+  }
+
+  .card-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* Placeholder thumbs (for FB / Drive) */
+  .thumb-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--bg3);
+  }
+
+  .thumb-placeholder svg { opacity: 0.5; }
+
+  .thumb-placeholder span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .card { animation: fadeUp 0.5s both; }
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.1s; }
+  .card:nth-child(3)  { animation-delay: 0.15s; }
+  .card:nth-child(4)  { animation-delay: 0.2s; }
+  .card:nth-child(5)  { animation-delay: 0.25s; }
+  .card:nth-child(6)  { animation-delay: 0.3s; }
+  .card:nth-child(7)  { animation-delay: 0.35s; }
+  .card:nth-child(8)  { animation-delay: 0.4s; }
+  .card:nth-child(9)  { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.5s; }
+  .card:nth-child(11) { animation-delay: 0.55s; }
+  .card:nth-child(12) { animation-delay: 0.6s; }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Portfolio · Videography</div>
+  <h1 class="hero-name">Fuad <span>Ahmed</span></h1>
+  <p class="hero-sub">Videographer &amp; Content Creator</p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- NAV TABS -->
+<div class="nav-wrap">
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-section="value-reels">Value Reels</button>
+    <button class="nav-tab" data-section="fcom">F‑com Content</button>
+    <button class="nav-tab" data-section="product">Product Focus</button>
+    <button class="nav-tab" data-section="podcast">Podcast</button>
+    <button class="nav-tab" data-section="class">Class</button>
+    <button class="nav-tab" data-section="intro">Intro</button>
+  </div>
+</div>
+
+<!-- ===================== VALUE REELS ===================== -->
+<section class="section active" id="value-reels">
+  <div class="section-header">
+    <div class="section-label">Segment 01</div>
+    <h2 class="section-title">Value Reels</h2>
+    <p class="section-count">13 videos</p>
+  </div>
+  <div class="grid" id="grid-value-reels"></div>
+</section>
+
+<!-- ===================== F-COM CONTENT ===================== -->
+<section class="section" id="fcom">
+  <div class="section-header">
+    <div class="section-label">Segment 02</div>
+    <h2 class="section-title">F‑com Content</h2>
+    <p class="section-count">6 videos</p>
+  </div>
+  <div class="grid" id="grid-fcom"></div>
+</section>
+
+<!-- ===================== PRODUCT FOCUS ===================== -->
+<section class="section" id="product">
+  <div class="section-header">
+    <div class="section-label">Segment 03</div>
+    <h2 class="section-title">Product Focus</h2>
+    <p class="section-count">16 videos</p>
+  </div>
+  <div class="grid" id="grid-product"></div>
+</section>
+
+<!-- ===================== PODCAST ===================== -->
+<section class="section" id="podcast">
+  <div class="section-header">
+    <div class="section-label">Segment 04</div>
+    <h2 class="section-title">Podcast</h2>
+    <p class="section-count">2 videos</p>
+  </div>
+  <div class="grid" id="grid-podcast"></div>
+</section>
+
+<!-- ===================== CLASS ===================== -->
+<section class="section" id="class">
+  <div class="section-header">
+    <div class="section-label">Segment 05</div>
+    <h2 class="section-title">Class</h2>
+    <p class="section-count">8 videos</p>
+  </div>
+  <div class="grid" id="grid-class"></div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="section" id="intro">
+  <div class="section-header">
+    <div class="section-label">Segment 06</div>
+    <h2 class="section-title">Intro</h2>
+    <p class="section-count">12 videos</p>
+  </div>
+  <div class="grid" id="grid-intro"></div>
+</section>
+
+<footer class="footer">© 2025 Fuad Ahmed · Videography Portfolio</footer>
+
+<script>
+// ====================================================
+// DATA
+// ====================================================
+
+const DATA = {
+  "value-reels": [
+    { url: "https://www.youtube.com/shorts/sDXxj7QQrBo", type: "yt", id: "sDXxj7QQrBo", label: "Value Reel 01" },
+    { url: "https://www.youtube.com/shorts/3a7dYgIZI40", type: "yt", id: "3a7dYgIZI40", label: "Value Reel 02" },
+    { url: "https://www.youtube.com/shorts/4fyWjARSjfY", type: "yt", id: "4fyWjARSjfY", label: "Value Reel 03" },
+    { url: "https://www.youtube.com/shorts/gMlFdlRFeoI", type: "yt", id: "gMlFdlRFeoI", label: "Value Reel 04" },
+    { url: "https://www.youtube.com/shorts/hSNCuBxo-8c", type: "yt", id: "hSNCuBxo-8c", label: "Value Reel 05" },
+    { url: "https://www.youtube.com/shorts/_sxsKkm2w9I", type: "yt", id: "_sxsKkm2w9I", label: "Value Reel 06" },
+    { url: "https://www.youtube.com/shorts/fBRH5HYVCQc", type: "yt", id: "fBRH5HYVCQc", label: "Value Reel 07" },
+    { url: "https://www.youtube.com/shorts/da6nvhNf-9A", type: "yt", id: "da6nvhNf-9A", label: "Value Reel 08" },
+    { url: "https://www.youtube.com/shorts/yjHZ4p0wqlw", type: "yt", id: "yjHZ4p0wqlw", label: "Value Reel 09" },
+    { url: "https://www.youtube.com/shorts/yC1_2CdS2KI", type: "yt", id: "yC1_2CdS2KI", label: "Value Reel 10" },
+    { url: "https://www.youtube.com/shorts/gGOF3d7K-8A", type: "yt", id: "gGOF3d7K-8A", label: "Value Reel 11" },
+    { url: "https://www.youtube.com/shorts/_LNib2Mlpco", type: "yt", id: "_LNib2Mlpco", label: "Value Reel 12" },
+    { url: "https://www.youtube.com/shorts/2hXom0iwP9I", type: "yt", id: "2hXom0iwP9I", label: "Value Reel 13" },
+  ],
+  "fcom": [
+    { url: "https://youtu.be/ayRnttL6uss", type: "yt", id: "ayRnttL6uss", label: "F-com Video 01" },
+    { url: "https://www.facebook.com/NaturHerbBD/videos/758540303346295", type: "fb", id: "758540303346295", label: "F-com Facebook Video 02" },
+    { url: "https://www.facebook.com/reel/1453347595966686", type: "fb", id: "1453347595966686", label: "F-com Facebook Reel 03" },
+    { url: "https://drive.google.com/file/d/1F9BejlWzmzOFchJ3RSLz5S0DzWdbLoYD/view?usp=drive_link", type: "drive", id: "1F9BejlWzmzOFchJ3RSLz5S0DzWdbLoYD", label: "F-com Drive Video 04" },
+    { url: "https://drive.google.com/file/d/12LdHIIydZc0EwuseZNTWUPzLlanW9KYL/view?usp=drive_link", type: "drive", id: "12LdHIIydZc0EwuseZNTWUPzLlanW9KYL", label: "F-com Drive Video 05" },
+    { url: "https://drive.google.com/file/d/1MPAnvXf1iIzK1baXGlFT2SHDBmtJm8xy/view?usp=drive_link", type: "drive", id: "1MPAnvXf1iIzK1baXGlFT2SHDBmtJm8xy", label: "F-com Drive Video 06" },
+  ],
+  "product": [
+    { url: "https://drive.google.com/file/d/1iEhW1nyW4ukIXa7E3WBICWjKLNAmr0HE/view?usp=sharing", type: "drive", id: "1iEhW1nyW4ukIXa7E3WBICWjKLNAmr0HE", label: "Product Focus 01" },
+    { url: "https://youtube.com/shorts/pRNF_l7u5w4", type: "yt", id: "pRNF_l7u5w4", label: "Product Focus 02" },
+    { url: "https://youtube.com/shorts/ok3p1A_5x7E", type: "yt", id: "ok3p1A_5x7E", label: "Product Focus 03" },
+    { url: "https://www.facebook.com/reel/1051568123536078", type: "fb", id: "1051568123536078", label: "Product Focus 04" },
+    { url: "https://www.facebook.com/reel/1120724659932547", type: "fb", id: "1120724659932547", label: "Product Focus 05" },
+    { url: "https://drive.google.com/file/d/16I5Wh07IWMDPQG3XOPhsOIRx8jKUed4r/view?usp=sharing", type: "drive", id: "16I5Wh07IWMDPQG3XOPhsOIRx8jKUed4r", label: "Product Focus 06" },
+    { url: "https://drive.google.com/file/d/1Lr0BOYVU6vx8ZNnijwkuaxj1EprCZzwX/view?usp=sharing", type: "drive", id: "1Lr0BOYVU6vx8ZNnijwkuaxj1EprCZzwX", label: "Product Focus 07" },
+    { url: "https://drive.google.com/file/d/1NQrXUkZmHAuyQYKBae_yummT20OoB3b7/view?usp=sharing", type: "drive", id: "1NQrXUkZmHAuyQYKBae_yummT20OoB3b7", label: "Product Focus 08" },
+    { url: "https://drive.google.com/file/d/1PuhPd_xLzjaaUVrAxhGnWj4cZz68_ejq/view?usp=sharing", type: "drive", id: "1PuhPd_xLzjaaUVrAxhGnWj4cZz68_ejq", label: "Product Focus 09" },
+    { url: "https://drive.google.com/file/d/1SDzuvd3xCusU3vzLeO8Eslbr46tyY9Dh/view?usp=sharing", type: "drive", id: "1SDzuvd3xCusU3vzLeO8Eslbr46tyY9Dh", label: "Product Focus 10" },
+    { url: "https://drive.google.com/file/d/1aKnSNPKxmhjTX8xUxqRyd8AIwSNqffWB/view?usp=sharing", type: "drive", id: "1aKnSNPKxmhjTX8xUxqRyd8AIwSNqffWB", label: "Product Focus 11" },
+    { url: "https://drive.google.com/file/d/1bshwNERAi6moRoDh0S5Tm9oAqeolQ4rX/view?usp=sharing", type: "drive", id: "1bshwNERAi6moRoDh0S5Tm9oAqeolQ4rX", label: "Product Focus 12" },
+    { url: "https://drive.google.com/file/d/1G3Glq-tFqK80zTVCJm_EQJ2C2E_cWe2h/view?usp=sharing", type: "drive", id: "1G3Glq-tFqK80zTVCJm_EQJ2C2E_cWe2h", label: "Product Focus 13" },
+    { url: "https://drive.google.com/file/d/1aOZbjY6UCGu1nabK8gBYYZWzEmx16OqV/view?usp=sharing", type: "drive", id: "1aOZbjY6UCGu1nabK8gBYYZWzEmx16OqV", label: "Product Focus 14" },
+    { url: "https://drive.google.com/file/d/1v36Zg_oS_wKta-DlXwaSshGUdlYzn3My/view?usp=drive_link", type: "drive", id: "1v36Zg_oS_wKta-DlXwaSshGUdlYzn3My", label: "Product Focus 15" },
+    { url: "https://drive.google.com/file/d/1i-SjgC9l8onSA23EQ0dB_71o-GWL5X3H/view?usp=drive_link", type: "drive", id: "1i-SjgC9l8onSA23EQ0dB_71o-GWL5X3H", label: "Product Focus 16" },
+  ],
+  "podcast": [
+    { url: "https://youtu.be/WbsLHrmguBY", type: "yt", id: "WbsLHrmguBY", label: "Podcast Episode 01" },
+    { url: "https://youtu.be/3iNKx7PmcMU", type: "yt", id: "3iNKx7PmcMU", label: "Podcast Episode 02" },
+  ],
+  "class": [
+    { url: "https://youtu.be/5ts79wXMX-o", type: "yt", id: "5ts79wXMX-o", label: "Class Session 01" },
+    { url: "https://youtu.be/X8EbEIr0YK0", type: "yt", id: "X8EbEIr0YK0", label: "Class Session 02" },
+    { url: "https://youtu.be/U-Z6Fe6y6aI", type: "yt", id: "U-Z6Fe6y6aI", label: "Class Session 03" },
+    { url: "https://youtu.be/68U3Rs4zIaI", type: "yt", id: "68U3Rs4zIaI", label: "Class Session 04" },
+    { url: "https://youtu.be/-daiVr6vVws", type: "yt", id: "-daiVr6vVws", label: "Class Session 05" },
+    { url: "https://youtu.be/B-s5je3zfGE", type: "yt", id: "B-s5je3zfGE", label: "Class Session 06" },
+    { url: "https://youtu.be/L8LAHyea2C4", type: "yt", id: "L8LAHyea2C4", label: "Class Session 07" },
+    { url: "https://youtu.be/yKGchrqcy9g", type: "yt", id: "yKGchrqcy9g", label: "Class Session 08" },
+  ],
+  "intro": [
+    { url: "https://youtube.com/shorts/A8ukcDRNH4A", type: "yt", id: "A8ukcDRNH4A", label: "Intro 01" },
+    { url: "https://www.youtube.com/shorts/kn1V-kaybfE", type: "yt", id: "kn1V-kaybfE", label: "Intro 02" },
+    { url: "https://youtube.com/shorts/6AH3Hspngsg", type: "yt", id: "6AH3Hspngsg", label: "Intro 03" },
+    { url: "https://www.youtube.com/shorts/CMM07m5d38k", type: "yt", id: "CMM07m5d38k", label: "Intro 04" },
+    { url: "https://www.youtube.com/shorts/iCba3-yURLk", type: "yt", id: "iCba3-yURLk", label: "Intro 05" },
+    { url: "https://www.youtube.com/shorts/0Unrs6qoVR4", type: "yt", id: "0Unrs6qoVR4", label: "Intro 06" },
+    { url: "https://youtu.be/_m_YudSNfhU", type: "yt", id: "_m_YudSNfhU", label: "Intro 07" },
+    { url: "https://www.youtube.com/shorts/3YYOKNpO5_o", type: "yt", id: "3YYOKNpO5_o", label: "Intro 08" },
+    { url: "https://www.youtube.com/shorts/1KocsvEORWU", type: "yt", id: "1KocsvEORWU", label: "Intro 09" },
+    { url: "https://www.youtube.com/shorts/ANno4M4SdNc", type: "yt", id: "ANno4M4SdNc", label: "Intro 10" },
+    { url: "https://www.youtube.com/shorts/k_65WMoKKtU", type: "yt", id: "k_65WMoKKtU", label: "Intro 11" },
+    { url: "https://www.youtube.com/shorts/erYZO_lyYK8", type: "yt", id: "erYZO_lyYK8", label: "Intro 12" },
+  ]
+};
+
+// ====================================================
+// ICON SVGs
+// ====================================================
+const PLAY_SVG = `<svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="30" cy="30" r="28" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+  <polygon points="24,19 44,30 24,41" fill="white"/>
+</svg>`;
+
+const YT_ICON = `<svg width="40" height="40" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5V8.5l6.5 3.5-6.5 3.5z"/></svg>`;
+
+const FB_ICON = `<svg width="40" height="40" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.5h-2.79V24C19.62 23.1 24 18.1 24 12.07z"/></svg>`;
+
+const DRIVE_ICON = `<svg width="44" height="38" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+  <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+  <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+  <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+  <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+  <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+  <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+</svg>`;
+
+// ====================================================
+// RENDER
+// ====================================================
+function ytThumb(id) {
+  // Try hqdefault; fallback handled via onerror
+  return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+}
+
+function driveThumb(id) {
+  return `https://drive.google.com/thumbnail?id=${id}&sz=w400-h225`;
+}
+
+function makeCard(item, index) {
+  const num = String(index + 1).padStart(2, '0');
+  let thumbHTML = '';
+  let badgeHTML = '';
+
+  if (item.type === 'yt') {
+    badgeHTML = `<span class="platform-badge badge-yt">YouTube</span>`;
+    thumbHTML = `
+      <img 
+        src="${ytThumb(item.id)}" 
+        alt="${item.label}" 
+        loading="lazy"
+        onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${item.id}/mqdefault.jpg';"
+      >
+      <div class="play-icon">${PLAY_SVG}</div>
+    `;
+  } else if (item.type === 'fb') {
+    badgeHTML = `<span class="platform-badge badge-fb">Facebook</span>`;
+    thumbHTML = `
+      <div class="thumb-placeholder">
+        ${FB_ICON}
+        <span>Facebook Video</span>
+      </div>
+      <div class="play-icon">${PLAY_SVG}</div>
+    `;
+  } else if (item.type === 'drive') {
+    badgeHTML = `<span class="platform-badge badge-drive">Drive</span>`;
+    thumbHTML = `
+      <img 
+        src="${driveThumb(item.id)}" 
+        alt="${item.label}" 
+        loading="lazy"
+        onerror="this.onerror=null; this.parentElement.innerHTML = '<div class=\'thumb-placeholder\'>${DRIVE_ICON.replace(/'/g,"&#39;")}<span>Google Drive</span></div><div class=\'play-icon\'>${PLAY_SVG.replace(/'/g,"&#39;")}</div>';"
+      >
+      <div class="play-icon">${PLAY_SVG}</div>
+    `;
+  }
+
+  const card = document.createElement('a');
+  card.className = 'card';
+  card.href = item.url;
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+  card.innerHTML = `
+    <div class="thumb-wrap">
+      ${badgeHTML}
+      ${thumbHTML}
+    </div>
+    <div class="card-body">
+      <div class="card-num">${num}</div>
+      <div class="card-title">${item.label}</div>
+    </div>
+  `;
+  return card;
+}
+
+function renderAll() {
+  for (const [key, items] of Object.entries(DATA)) {
+    const grid = document.getElementById('grid-' + key);
+    if (!grid) continue;
+    items.forEach((item, i) => {
+      grid.appendChild(makeCard(item, i));
+    });
+  }
+}
+
+// ====================================================
+// TAB NAVIGATION
+// ====================================================
+function initTabs() {
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.section;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const sec = document.getElementById(target);
+      if (sec) {
+        sec.classList.add('active');
+        // Re-trigger card animations
+        sec.querySelectorAll('.card').forEach((c, i) => {
+          c.style.animation = 'none';
+          c.offsetHeight; // reflow
+          c.style.animation = '';
+          c.style.animationDelay = (i * 0.05) + 's';
+        });
+        window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 10, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+// ====================================================
+// INIT
+// ====================================================
+renderAll();
+initTabs();
+</script>
+</body>
+</html>
